@@ -1,8 +1,17 @@
 import 'dart:io';
 import 'package:todo_app/todo_repository.dart';
 import 'package:todo_app/todo.dart';
+import 'package:ansicolor/ansicolor.dart';
+
+final AnsiPen greenPen = AnsiPen()..green();
+final AnsiPen redPen = AnsiPen()..red();
+final AnsiPen bluePen = AnsiPen()..blue();
+final AnsiPen yellowPen = AnsiPen()..yellow();
+
 
 void main() {
+
+
   TodoRepository repo = TodoRepository();
   printMenu();
   while (true) {
@@ -23,7 +32,9 @@ void main() {
 }
 
 void printMenu() {
-  print("Консольное приложение TODO");
+
+
+  print(yellowPen("Консольное приложение TODO"));
   print("Команды:");
   print(" add <текст>     - добавить задачу");
   print(" list            - показать список");
@@ -34,7 +45,7 @@ void printMenu() {
 }
 
 void addCommand(TodoRepository repo, String input) {
-  if (input.length <=4 ) {
+  if (input.length <= 4) {
     print("Ошибка: введите текст задачи");
     return;
   }
@@ -63,8 +74,9 @@ void doneCommand(TodoRepository repo, List<String> parts) {
   repo.complete(id);
   print("задача отмечена выполненной");
 }
+
 void deleteCommand(TodoRepository repo, List<String> parts) {
-  if (parts.length <2) {
+  if (parts.length < 2) {
     print("Ошибка: укажите id");
     return;
   }
@@ -72,6 +84,7 @@ void deleteCommand(TodoRepository repo, List<String> parts) {
   repo.delete(id);
   print("Задача удалена");
 }
+
 bool handleCommand(TodoRepository repo, String input) {
   List<String> parts = input.split(" ");
   String command = parts[0].toLowerCase();
@@ -95,8 +108,8 @@ bool handleCommand(TodoRepository repo, String input) {
       default:
         print("Неизвестная команда");
     }
-  } catch(e) {
-    print("Ошибка: $e");
+  } catch (e) {
+    print(redPen("Ошибка: $e"));
   }
   return false;
 }
