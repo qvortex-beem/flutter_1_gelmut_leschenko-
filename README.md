@@ -1,2 +1,37 @@
-A sample command-line application with an entrypoint in `bin/`, library code
-in `lib/`, and example unit test in `test/`.
+# Лаба №1 Flutter
+
+### Авторы: Лещенко и Гельмут ИСП-233
+
+### Скриншот приложения:
+
+![s](img/step6_gelmut_leschenko.png)
+
+### Запуск:
+
+```bash
+git clone https://ссылка на наш   репо/ название
+cd название
+```
+
+```bash
+dart todo.dart
+```
+
+### что изучили
+
+- основы языка dart
+  - переменные
+  - функции
+  - классы
+  - и тд
+
+### ответы на вопросы
+
+1. одно в рантайме, а другое во время компиляции
+
+1. строковый тип переменной или возвращаемого функцией значения
+
+1. это как option<t> из rust'a
+   - await это дождаться
+
+1. ну, справедливо
